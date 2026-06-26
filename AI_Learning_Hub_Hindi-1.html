@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Learning Hub — Python to AI Agents | Hindi Videos</title>
+<style>
+:root{
+  --bg:#060c17;--c1:#0d1a2e;--c2:#091220;--br:#1a2e48;
+  --tx:#e2e8f0;--dm:#7a92b0;--mt:#243348;
+  --term:#00ff88;--py:#22c55e;--ml:#3b82f6;--dl:#7c3aed;
+  --nn:#f97316;--ga:#ec4899;--lm:#f59e0b;--ag:#14b8a6;
+  --code:#0d1117;--rd:#ef4444;--pu:#c084fc
+}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* HEADER */
+.hero{background:linear-gradient(135deg,#020812 0%,#071428 40%,#03100a 100%);padding:28px 16px;text-align:center;border-bottom:1px solid var(--term)33;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% -20%,rgba(0,255,136,.08) 0%,transparent 70%)}
+.hero-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;background:var(--term)15;color:var(--term);border:1px solid var(--term)44;margin-bottom:14px;font-family:monospace}
+.hero h1{font-size:24px;font-weight:900;color:var(--term);font-family:monospace;letter-spacing:-1px;margin-bottom:6px}
+.hero h1 span{color:#fff}
+.hero p{font-size:12px;color:var(--dm);max-width:500px;margin:0 auto}
+.hero-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.hs{background:rgba(0,255,136,.06);border:1px solid var(--term)33;border-radius:10px;padding:8px 14px;text-align:center}
+.hs-v{font-weight:900;color:var(--term);font-size:15px;font-family:monospace}
+.hs-l{font-size:10px;color:var(--dm);margin-top:2px}
+
+/* NAV */
+.nav-wrap{position:sticky;top:0;z-index:100;background:rgba(6,12,23,.95);backdrop-filter:blur(12px);border-bottom:2px solid var(--br)}
+.nav{display:flex;overflow-x:auto;padding:8px 10px;gap:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{padding:8px 14px;border-radius:20px;border:none;cursor:pointer;font-size:11px;font-weight:700;white-space:nowrap;background:transparent;color:var(--mt);transition:all .2s;font-family:monospace}
+.nav-btn.active,.nav-btn:hover{color:#fff}
+.nav-btn.active{box-shadow:0 0 12px currentColor33}
+
+/* SECTIONS */
+.section{display:none;padding:16px 14px 60px;max-width:780px;margin:0 auto}
+.section.active{display:block}
+
+/* SECTION HERO */
+.sec-hero{border-radius:16px;padding:20px;margin-bottom:20px;position:relative;overflow:hidden}
+.sec-hero-emoji{font-size:40px;margin-bottom:10px;display:block}
+.sec-hero h2{font-size:22px;font-weight:900;color:#fff;margin-bottom:4px}
+.sec-hero .hindi{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:10px;font-style:italic}
+.sec-hero p{font-size:13px;color:rgba(255,255,255,.75);line-height:1.7;max-width:600px}
+
+/* CARDS */
+.card{background:var(--c1);border-radius:14px;padding:18px;margin-bottom:16px;border:1px solid var(--br)}
+.card-title{font-weight:800;font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.mini{background:var(--c2);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:12px;color:var(--dm);line-height:1.7;border-left:3px solid var(--br)}
+
+/* TOPICS LIST */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:14px}
+.topic-item{background:var(--c2);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx);border:1px solid var(--br);cursor:pointer;transition:all .2s}
+.topic-item:hover{border-color:currentColor;transform:translateY(-1px)}
+.topic-check{width:18px;height:18px;border-radius:5px;border:2px solid var(--br);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;transition:all .2s;cursor:pointer}
+.topic-item.done .topic-check{background:var(--py);border-color:var(--py);color:#fff}
+.topic-item.done .topic-name{text-decoration:line-through;color:var(--dm)}
+.topic-name{font-size:11px;font-weight:600}
+
+/* VIDEO CARDS */
+.video-grid{display:flex;flex-direction:column;gap:10px}
+.vcard{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(135deg,#1a0533,#0a1a33);border-radius:12px;border:1px solid rgba(192,132,252,.2);text-decoration:none;transition:all .2s}
+.vcard:hover{border-color:rgba(192,132,252,.5);transform:translateX(3px);background:linear-gradient(135deg,#220644,#0d2040)}
+.vcard-thumb{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.vcard-info{flex:1;min-width:0}
+.vcard-title{font-size:12px;font-weight:700;color:var(--tx);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcard-ch{font-size:11px;color:var(--pu)}
+.vcard-meta{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.vtag{font-size:10px;font-weight:700;padding:1px 7px;border-radius:10px;background:rgba(192,132,252,.15);color:var(--pu)}
+.vcard-arrow{color:var(--pu);font-size:16px;flex-shrink:0}
+
+/* CONCEPT ACCORDION */
+.concept{background:var(--c2);border-radius:12px;margin-bottom:8px;border:1px solid var(--br);overflow:hidden}
+.concept-hdr{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;cursor:pointer}
+.concept-hdr:hover{background:rgba(255,255,255,.03)}
+.concept-name{font-weight:700;font-size:13px}
+.concept-arrow{font-size:12px;color:var(--dm);transition:transform .2s}
+.concept.open .concept-arrow{transform:rotate(180deg)}
+.concept-body{display:none;padding:0 14px 14px;border-top:1px solid var(--br);margin-top:0}
+.concept.open .concept-body{display:block}
+.concept-body p{font-size:13px;color:var(--dm);line-height:1.7;margin-top:12px}
+
+/* CODE BLOCK */
+.codebox{background:var(--code);border-radius:10px;margin:12px 0;border:1px solid #21262d;overflow:hidden}
+.code-hdr{background:#161b22;padding:7px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #21262d}
+.code-dots{display:flex;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%}
+.code-lang{font-size:11px;color:var(--dm);font-family:monospace;margin-left:4px}
+pre.code{padding:14px 16px;margin:0;font-family:"Courier New",monospace;font-size:12px;line-height:1.7;color:#d4d4d4;overflow-x:auto;white-space:pre}
+
+/* PROJECT CARDS */
+.proj-card{background:var(--c2);border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid var(--br)}
+.proj-title{font-weight:700;font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.proj-desc{font-size:12px;color:var(--dm);line-height:1.6;margin-bottom:8px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px}
+.ptag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;color:var(--tx)}
+
+/* ROADMAP STEPS */
+.roadmap{position:relative;padding-left:24px}
+.roadmap::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--term),transparent)}
+.rm-step{position:relative;margin-bottom:18px}
+.rm-step::before{content:"";position:absolute;left:-20px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--term);box-shadow:0 0 8px var(--term)}
+.rm-step h4{font-size:13px;font-weight:700;color:var(--term);margin-bottom:4px}
+.rm-step p{font-size:12px;color:var(--dm);line-height:1.6}
+
+/* BADGE */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-right:5px;margin-bottom:4px;border:1px solid}
+
+/* PROGRESS BAR */
+.prog-wrap{background:var(--c2);border-radius:20px;height:6px;overflow:hidden;margin:8px 0}
+.prog-fill{height:100%;border-radius:20px;transition:width .4s}
+
+/* TABS */
+.tab-row{display:flex;gap:5px;margin-bottom:16px;flex-wrap:wrap}
+.tab-btn{padding:6px 14px;border-radius:20px;border:none;cursor:pointer;font-size:11px;font-weight:700;background:var(--c2);color:var(--dm);transition:all .15s}
+
+/* RESPONSIVE */
+@media(max-width:480px){
+  .hero h1{font-size:20px}
+  .section{padding:12px 10px 60px}
+  .card{padding:14px}
+  .topic-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO HEADER -->
+<div class="hero">
+  <div class="hero-badge">🎓 Complete AI Learning Hub — Hindi + English</div>
+  <h1>Python <span>→</span> AI Engineer</h1>
+  <p>From Python basics to AI Agents — everything you need with Hindi lecture videos, code examples, and real projects.</p>
+  <div class="hero-stats">
+    <div class="hs"><div class="hs-v">7</div><div class="hs-l">Learning Tracks</div></div>
+    <div class="hs"><div class="hs-v">100+</div><div class="hs-l">Hindi Videos</div></div>
+    <div class="hs"><div class="hs-v">50+</div><div class="hs-l">Projects</div></div>
+    <div class="hs"><div class="hs-v">FREE</div><div class="hs-l">All Resources</div></div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-wrap">
+<nav class="nav" id="mainNav">
+  <button class="nav-btn active" onclick="showSection('python',this)" style="color:var(--py)">🐍 Python for AI</button>
+  <button class="nav-btn" onclick="showSection('ml',this)" style="color:var(--ml)">📊 Machine Learning</button>
+  <button class="nav-btn" onclick="showSection('dl',this)" style="color:var(--dl)">🔥 Deep Learning</button>
+  <button class="nav-btn" onclick="showSection('nn',this)" style="color:var(--nn)">🧠 Neural Networks</button>
+  <button class="nav-btn" onclick="showSection('genai',this)" style="color:var(--ga)">✨ Generative AI</button>
+  <button class="nav-btn" onclick="showSection('llm',this)" style="color:var(--lm)">💬 LLMs</button>
+  <button class="nav-btn" onclick="showSection('agents',this)" style="color:var(--ag)">🤖 AI Agents</button>
+</nav>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 1: PYTHON FOR AI                   -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="section-python" class="section active">
+
+<div class="sec-hero" style="background:linear-gradient(135deg,#0a2010,#071a30)">
+  <span class="sec-hero-emoji">🐍</span>
+  <h2 style="color:var(--py)">Python for AI</h2>
+  <div class="hindi" style="color:rgba(34,197,94,.8)">AI ke liye Python — Bilkul Scratch Se Seekho</div>
+  <p>Python is the #1 language for AI, ML, and Data Science. Before touching any AI library, master these Python skills — they are the foundation of everything.</p>
+</div>
+
+<!-- WHAT TO LEARN -->
+<div class="card" style="border-color:var(--py)33">
+  <div class="card-title" style="color:var(--py)">📋 Kya Seekhna Hai — Complete Syllabus</div>
+  <div class="topic-grid" id="python-topics">
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Variables & Data Types</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Strings & String Methods</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Lists, Tuples, Sets</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Dictionaries</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Conditions (if/elif/else)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Loops (for / while)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Functions & *args/**kwargs</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">OOP — Classes & Objects</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">List Comprehensions</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Lambda & Map/Filter</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Generators & Iterators</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Decorators</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Error Handling (try/except)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">File I/O (CSV, JSON)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">NumPy Arrays</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Pandas DataFrames</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Matplotlib / Seaborn</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--py)44"><div class="topic-check">✓</div><div class="topic-name">Virtual Environments</div></div>
+  </div>
+</div>
+
+<!-- KEY CONCEPTS -->
+<div class="card" style="border-color:var(--py)33">
+  <div class="card-title" style="color:var(--py)">⚡ Most Important Concepts for AI</div>
+  <div class="concept open" style="--cc:var(--py)">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--py)">📦 Variables & Data Types — Foundation</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <p>Variables store your data. In AI: <code style="color:var(--py)">learning_rate = 0.001</code>, <code style="color:var(--py)">model_name = "gpt-4"</code>, <code style="color:var(--py)">use_gpu = True</code>. Master int, float, str, bool, and type conversions.</p>
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#6a9955"># AI/ML Variables</span>
+model_name  = <span style="color:#ce9178">"bert-base-uncased"</span>   <span style="color:#6a9955"># str</span>
+learning_rate = <span style="color:#b5cea8">0.001</span>               <span style="color:#6a9955"># float</span>
+batch_size  = <span style="color:#b5cea8">32</span>                    <span style="color:#6a9955"># int</span>
+use_gpu     = <span style="color:#569cd6">True</span>                  <span style="color:#6a9955"># bool</span>
+accuracy    = <span style="color:#569cd6">float</span>(<span style="color:#ce9178">"0.9547"</span>)      <span style="color:#6a9955"># type convert</span>
+<span style="color:#4ec9b0">print</span>(<span style="color:#ce9178">f"Model: {model_name} | LR: {learning_rate:.4f}"</span>)</pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--py)">📋 Lists & Dicts — Core AI Data Structures</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <p>Lists store training history, batch data, labels. Dicts store hyperparameters, model configs, and metrics. These are used in EVERY AI project.</p>
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#6a9955"># Lists — training history</span>
+train_loss = []
+<span style="color:#569cd6">for</span> epoch <span style="color:#569cd6">in</span> <span style="color:#4ec9b0">range</span>(<span style="color:#b5cea8">10</span>):
+    train_loss.append(<span style="color:#b5cea8">1.0</span> - epoch * <span style="color:#b5cea8">0.1</span>)
+best_epoch = train_loss.<span style="color:#4ec9b0">index</span>(<span style="color:#4ec9b0">min</span>(train_loss))
+
+<span style="color:#6a9955"># Dict — hyperparameters (used EVERYWHERE in AI)</span>
+config = {<span style="color:#ce9178">"model"</span>:<span style="color:#ce9178">"resnet50"</span>,<span style="color:#ce9178">"lr"</span>:<span style="color:#b5cea8">0.001</span>,<span style="color:#ce9178">"epochs"</span>:<span style="color:#b5cea8">50</span>}
+<span style="color:#569cd6">for</span> key, val <span style="color:#569cd6">in</span> config.items():
+    <span style="color:#4ec9b0">print</span>(<span style="color:#ce9178">f"{key}: {val}"</span>)</pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--py)">⚙️ Functions & OOP — Build Pipelines</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <p>Functions build reusable ML pipelines. OOP is mandatory — PyTorch models ARE Python classes. Every sklearn model uses .fit() and .predict() methods.</p>
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#6a9955"># OOP — PyTorch model pattern</span>
+<span style="color:#569cd6">class</span> <span style="color:#4ec9b0">MyModel</span>(<span style="color:#4ec9b0">nn</span>.Module):
+    <span style="color:#569cd6">def</span> <span style="color:#dcdcaa">__init__</span>(<span style="color:#569cd6">self</span>, input_dim, output_dim):
+        <span style="color:#4ec9b0">super</span>().__init__()
+        <span style="color:#569cd6">self</span>.fc = nn.Linear(input_dim, output_dim)
+    <span style="color:#569cd6">def</span> <span style="color:#dcdcaa">forward</span>(<span style="color:#569cd6">self</span>, x):
+        <span style="color:#569cd6">return</span> <span style="color:#569cd6">self</span>.fc(x)</pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--py)">🔢 NumPy — Matrix Math for AI</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <p>NumPy arrays are the foundation of all ML. Images, embeddings, predictions — everything is NumPy arrays. Broadcasting makes operations 100× faster than Python loops.</p>
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#569cd6">import</span> numpy <span style="color:#569cd6">as</span> np
+X = np.random.randn(<span style="color:#b5cea8">1000</span>, <span style="color:#b5cea8">20</span>)  <span style="color:#6a9955"># 1000 samples, 20 features</span>
+X_norm = (X - X.mean(axis=<span style="color:#b5cea8">0</span>)) / X.std(axis=<span style="color:#b5cea8">0</span>)  <span style="color:#6a9955"># Normalize</span>
+W = np.random.randn(<span style="color:#b5cea8">20</span>, <span style="color:#b5cea8">5</span>)    <span style="color:#6a9955"># Weight matrix</span>
+output = X_norm @ W             <span style="color:#6a9955"># Matrix multiply — core of AI!</span>
+<span style="color:#4ec9b0">print</span>(f<span style="color:#ce9178">"Output shape: {output.shape}"</span>)  <span style="color:#6a9955"># (1000, 5)</span></pre></div>
+    </div>
+  </div>
+</div>
+
+<!-- HINDI VIDEOS -->
+<div class="card" style="border-color:var(--pu)44">
+  <div class="card-title" style="color:var(--pu)">🎬 Hindi Lecture Videos — Python ke liye</div>
+  <div class="video-grid">
+    <a class="vcard" href="https://www.youtube.com/playlist?list=PLu0W_9lII9agwh1XjRt242xIpHhPT2llg" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(34,197,94,.15)">🐍</div>
+      <div class="vcard-info"><div class="vcard-title">Python Full Course Hindi — Puri Python Ek Video Mein</div><div class="vcard-ch">📺 CodeWithHarry</div><div class="vcard-meta"><span class="vtag">Full Course</span><span class="vtag">Beginner</span><span class="vtag">⭐ Best</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/@campusx-official" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(34,197,94,.15)">🎓</div>
+      <div class="vcard-info"><div class="vcard-title">Python for Data Science — Hindi Complete Course</div><div class="vcard-ch">📺 Campus X (Nitish Singh)</div><div class="vcard-meta"><span class="vtag">Full Course</span><span class="vtag">AI Focused</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/@ApnaCollegeOfficial" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(34,197,94,.15)">🏫</div>
+      <div class="vcard-info"><div class="vcard-title">Python Bootcamp Hindi — Shradha Didi ke saath</div><div class="vcard-ch">📺 Apna College</div><div class="vcard-meta"><span class="vtag">Full Course</span><span class="vtag">Structured</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/@chaiaurcode" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(34,197,94,.15)">☕</div>
+      <div class="vcard-info"><div class="vcard-title">Python Series Hindi — Chai aur Code Style</div><div class="vcard-ch">📺 Hitesh Choudhary (Chai aur Code)</div><div class="vcard-meta"><span class="vtag">Practical</span><span class="vtag">Project Based</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=numpy+pandas+hindi+tutorial+campus+x" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(34,197,94,.15)">🔢</div>
+      <div class="vcard-info"><div class="vcard-title">NumPy aur Pandas Hindi — Data Science ke liye</div><div class="vcard-ch">📺 Campus X + Krish Naik</div><div class="vcard-meta"><span class="vtag">Libraries</span><span class="vtag">Must Watch</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=python+oop+hindi+tutorial+2024" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(34,197,94,.15)">🏗️</div>
+      <div class="vcard-info"><div class="vcard-title">Python OOP Hindi — Classes aur Objects samjho</div><div class="vcard-ch">📺 CodeWithHarry / Campus X</div><div class="vcard-meta"><span class="vtag">OOP</span><span class="vtag">Critical for DL</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=matplotlib+seaborn+hindi+data+visualization" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(34,197,94,.15)">📈</div>
+      <div class="vcard-info"><div class="vcard-title">Matplotlib aur Seaborn Hindi — Data Visualization</div><div class="vcard-ch">📺 Campus X / Krish Naik</div><div class="vcard-meta"><span class="vtag">Visualization</span><span class="vtag">EDA</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="card" style="border-color:var(--py)33">
+  <div class="card-title" style="color:var(--py)">🔨 Python AI Practice Projects</div>
+  <div class="proj-card"><div class="proj-title" style="color:var(--py)">🟢 1. ML Config Manager<span class="badge" style="background:var(--py)22;color:var(--py);border-color:var(--py)44">Beginner</span></div><div class="proj-desc">Create a Python script that stores all ML hyperparameters in a config dictionary, validates them, saves to JSON, and loads them back — simulating a real ML experiment setup.</div><div class="proj-tags"><span class="ptag" style="background:var(--py)22;color:var(--py)">dicts</span><span class="ptag" style="background:var(--py)22;color:var(--py)">json</span><span class="ptag" style="background:var(--py)22;color:var(--py)">file I/O</span></div></div>
+  <div class="proj-card"><div class="proj-title" style="color:var(--py)">🟢 2. Data Pipeline Class<span class="badge" style="background:var(--py)22;color:var(--py);border-color:var(--py)44">Intermediate</span></div><div class="proj-desc">Build a DataPipeline class with methods: load_csv(), clean_data(), normalize(), split(), and save_processed() — implementing the full ML data preparation workflow using OOP.</div><div class="proj-tags"><span class="ptag" style="background:var(--py)22;color:var(--py)">OOP</span><span class="ptag" style="background:var(--py)22;color:var(--py)">pandas</span><span class="ptag" style="background:var(--py)22;color:var(--py)">numpy</span></div></div>
+  <div class="proj-card"><div class="proj-title" style="color:var(--py)">🟢 3. NumPy Linear Regression<span class="badge" style="background:var(--py)22;color:var(--py);border-color:var(--py)44">Intermediate</span></div><div class="proj-desc">Implement linear regression from scratch using only NumPy: forward pass, MSE loss, gradient computation, and gradient descent. Compare with sklearn's implementation.</div><div class="proj-tags"><span class="ptag" style="background:var(--py)22;color:var(--py)">numpy</span><span class="ptag" style="background:var(--py)22;color:var(--py)">math</span><span class="ptag" style="background:var(--py)22;color:var(--py)">ML fundamentals</span></div></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 2: MACHINE LEARNING               -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="section-ml" class="section">
+<div class="sec-hero" style="background:linear-gradient(135deg,#071428,#071428)">
+  <span class="sec-hero-emoji">📊</span>
+  <h2 style="color:var(--ml)">Machine Learning</h2>
+  <div class="hindi" style="color:rgba(59,130,246,.8)">Machine Learning — Data se Seekhna</div>
+  <p>Machine Learning is teaching computers to learn patterns from data without explicit programming. Master these concepts to build real predictive models.</p>
+</div>
+<div class="card" style="border-color:var(--ml)33">
+  <div class="card-title" style="color:var(--ml)">📋 ML Syllabus — Step by Step</div>
+  <div class="topic-grid">
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">What is ML? Types</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">Statistics for ML</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">Data Preprocessing</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">EDA (Exploratory Analysis)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">Linear Regression</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">Logistic Regression</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">Decision Trees</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">Random Forest</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">XGBoost / LightGBM</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">SVM</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">K-Means Clustering</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">PCA</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">Model Evaluation</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">Cross Validation</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">Hyperparameter Tuning</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">Feature Engineering</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">sklearn Pipeline</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ml)44"><div class="topic-check">✓</div><div class="topic-name">Kaggle Competition</div></div>
+  </div>
+</div>
+<div class="card" style="border-color:var(--ml)33">
+  <div class="card-title" style="color:var(--ml)">⚡ Key ML Concepts</div>
+  <div class="concept open">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--ml)">🔄 ML Types — Supervised, Unsupervised, Reinforcement</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body"><p><b style="color:var(--ml)">Supervised:</b> Learn from labeled data (X→Y). Examples: spam detection, price prediction, image classification.<br><b style="color:var(--ml)">Unsupervised:</b> Find patterns in unlabeled data. Examples: customer segmentation, anomaly detection.<br><b style="color:var(--ml)">Reinforcement:</b> Learn by trial & error with rewards. Examples: game playing AI, robot control.</p></div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--ml)">📈 sklearn — Complete Workflow</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#569cd6">from</span> sklearn.pipeline <span style="color:#569cd6">import</span> Pipeline
+<span style="color:#569cd6">from</span> sklearn.preprocessing <span style="color:#569cd6">import</span> StandardScaler
+<span style="color:#569cd6">from</span> sklearn.ensemble <span style="color:#569cd6">import</span> RandomForestClassifier
+<span style="color:#569cd6">from</span> sklearn.model_selection <span style="color:#569cd6">import</span> train_test_split, cross_val_score
+<span style="color:#569cd6">from</span> sklearn.metrics <span style="color:#569cd6">import</span> classification_report
+
+<span style="color:#6a9955"># Step 1: Split data</span>
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=<span style="color:#b5cea8">0.2</span>)
+
+<span style="color:#6a9955"># Step 2: Pipeline = Scaler + Model (no leakage!)</span>
+pipe = Pipeline([(<span style="color:#ce9178">"scaler"</span>, StandardScaler()),
+                 (<span style="color:#ce9178">"model"</span>,  RandomForestClassifier(n_estimators=<span style="color:#b5cea8">100</span>))])
+
+<span style="color:#6a9955"># Step 3: Train</span>
+pipe.fit(X_tr, y_tr)
+
+<span style="color:#6a9955"># Step 4: Evaluate</span>
+y_pred = pipe.predict(X_te)
+<span style="color:#4ec9b0">print</span>(classification_report(y_te, y_pred))
+
+<span style="color:#6a9955"># Step 5: Cross-Validation (more reliable!)</span>
+scores = cross_val_score(pipe, X, y, cv=<span style="color:#b5cea8">5</span>)
+<span style="color:#4ec9b0">print</span>(<span style="color:#ce9178">f"CV Accuracy: {scores.mean():.2%} ± {scores.std():.2%}"</span>)</pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--ml)">📊 Evaluation Metrics — Kaise judge karein model ko?</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body"><p><b style="color:var(--ml)">Accuracy:</b> correct/total — good for balanced data.<br><b style="color:var(--ml)">Precision:</b> TP/(TP+FP) — when false positives costly (spam filter).<br><b style="color:var(--ml)">Recall:</b> TP/(TP+FN) — when false negatives costly (cancer detection).<br><b style="color:var(--ml)">F1 Score:</b> harmonic mean of P&amp;R — best for imbalanced data.<br><b style="color:var(--ml)">AUC-ROC:</b> overall classifier quality curve.</p></div>
+  </div>
+</div>
+<div class="card" style="border-color:var(--pu)44">
+  <div class="card-title" style="color:var(--pu)">🎬 Hindi Videos — Machine Learning</div>
+  <div class="video-grid">
+    <a class="vcard" href="https://www.youtube.com/playlist?list=PLKnIA16_RmvbAlyx4_rdtR66B7EHX5k3z" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(59,130,246,.15)">🏆</div>
+      <div class="vcard-info"><div class="vcard-title">100 Days of Machine Learning Hindi — BEST Course</div><div class="vcard-ch">📺 Campus X (Nitish Singh) ⭐</div><div class="vcard-meta"><span class="vtag">Full Course</span><span class="vtag">100+ Hours</span><span class="vtag">⭐ Top Pick</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/@krishnaik06" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(59,130,246,.15)">🎓</div>
+      <div class="vcard-info"><div class="vcard-title">Machine Learning Full Course Hindi</div><div class="vcard-ch">📺 Krish Naik</div><div class="vcard-meta"><span class="vtag">Full Course</span><span class="vtag">Practical</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=statistics+for+data+science+hindi+campus+x" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(59,130,246,.15)">📐</div>
+      <div class="vcard-info"><div class="vcard-title">Statistics for ML Hindi — Math Basics</div><div class="vcard-ch">📺 Campus X</div><div class="vcard-meta"><span class="vtag">Math</span><span class="vtag">Must Watch</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=random+forest+xgboost+hindi+tutorial" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(59,130,246,.15)">🌲</div>
+      <div class="vcard-info"><div class="vcard-title">Random Forest aur XGBoost Hindi — Ensemble Methods</div><div class="vcard-ch">📺 Campus X / Krish Naik</div><div class="vcard-meta"><span class="vtag">Algorithms</span><span class="vtag">Important</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=feature+engineering+hindi+machine+learning" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(59,130,246,.15)">🔧</div>
+      <div class="vcard-info"><div class="vcard-title">Feature Engineering Hindi — Data Preprocessing</div><div class="vcard-ch">📺 Campus X</div><div class="vcard-meta"><span class="vtag">Data Prep</span><span class="vtag">Critical</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=kaggle+competition+tutorial+hindi+beginners" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(59,130,246,.15)">🏅</div>
+      <div class="vcard-info"><div class="vcard-title">Kaggle Tutorial Hindi — Pehli Competition Kaise Karein</div><div class="vcard-ch">📺 Campus X / Various</div><div class="vcard-meta"><span class="vtag">Hands-on</span><span class="vtag">Practice</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/@DataSciencewithHarshit" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(59,130,246,.15)">📊</div>
+      <div class="vcard-info"><div class="vcard-title">Data Science aur ML Hindi — Harshit ke saath</div><div class="vcard-ch">📺 Data Science with Harshit</div><div class="vcard-meta"><span class="vtag">Full Course</span><span class="vtag">Structured</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+  </div>
+</div>
+<div class="card" style="border-color:var(--ml)33">
+  <div class="card-title" style="color:var(--ml)">🔨 ML Practice Projects</div>
+  <div class="proj-card"><div class="proj-title" style="color:var(--ml)">📊 1. Titanic Survival Predictor<span class="badge" style="background:var(--ml)22;color:var(--ml);border-color:var(--ml)44">Beginner</span></div><div class="proj-desc">Complete ML pipeline on Titanic dataset: EDA → data cleaning → feature engineering → model training (Random Forest) → evaluation → Kaggle submission.</div><div class="proj-tags"><span class="ptag" style="background:var(--ml)22;color:var(--ml)">pandas</span><span class="ptag" style="background:var(--ml)22;color:var(--ml)">sklearn</span><span class="ptag" style="background:var(--ml)22;color:var(--ml)">kaggle</span></div></div>
+  <div class="proj-card"><div class="proj-title" style="color:var(--ml)">📊 2. AutoML Classifier<span class="badge" style="background:var(--ml)22;color:var(--ml);border-color:var(--ml)44">Intermediate</span></div><div class="proj-desc">Build an AutoML class that tests 5 algorithms (LR, RF, SVM, XGBoost, KNN) with cross-validation and returns the best model with hyperparameter tuning.</div><div class="proj-tags"><span class="ptag" style="background:var(--ml)22;color:var(--ml)">sklearn</span><span class="ptag" style="background:var(--ml)22;color:var(--ml)">GridSearchCV</span><span class="ptag" style="background:var(--ml)22;color:var(--ml)">pipeline</span></div></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 3: DEEP LEARNING                  -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="section-dl" class="section">
+<div class="sec-hero" style="background:linear-gradient(135deg,#100720,#071428)">
+  <span class="sec-hero-emoji">🔥</span>
+  <h2 style="color:var(--dl)">Deep Learning</h2>
+  <div class="hindi" style="color:rgba(124,58,237,.8)">Deep Learning — Neural Networks ki duniya</div>
+  <p>Deep Learning uses multi-layer neural networks to learn complex patterns. It powers image recognition, speech synthesis, language models, and almost all modern AI.</p>
+</div>
+<div class="card" style="border-color:var(--dl)33">
+  <div class="card-title" style="color:var(--dl)">📋 Deep Learning Syllabus</div>
+  <div class="topic-grid">
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">Perceptrons & MLPs</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">Activation Functions</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">Loss Functions</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">Optimizers (Adam, SGD)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">Backpropagation</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">Regularization (Dropout)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">Batch Normalization</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">CNNs (Image AI)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">RNNs / LSTMs</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">Transfer Learning</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">PyTorch Basics</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">TensorFlow / Keras</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">PyTorch Training Loop</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">Model Deployment</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">GPU Training (Colab)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--dl)44"><div class="topic-check">✓</div><div class="topic-name">Hugging Face Deploy</div></div>
+  </div>
+</div>
+<div class="card" style="border-color:var(--dl)33">
+  <div class="card-title" style="color:var(--dl)">⚡ Key DL Concepts with Code</div>
+  <div class="concept open">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--dl)">🏗️ PyTorch Neural Network — Complete Pattern</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#569cd6">import</span> torch, torch.nn <span style="color:#569cd6">as</span> nn, torch.optim <span style="color:#569cd6">as</span> optim
+
+<span style="color:#6a9955"># 1. Define Model</span>
+<span style="color:#569cd6">class</span> <span style="color:#4ec9b0">Net</span>(nn.Module):
+    <span style="color:#569cd6">def</span> <span style="color:#dcdcaa">__init__</span>(<span style="color:#569cd6">self</span>):
+        <span style="color:#4ec9b0">super</span>().__init__()
+        <span style="color:#569cd6">self</span>.net = nn.Sequential(
+            nn.Linear(<span style="color:#b5cea8">784</span>, <span style="color:#b5cea8">256</span>), nn.ReLU(), nn.Dropout(<span style="color:#b5cea8">0.3</span>),
+            nn.Linear(<span style="color:#b5cea8">256</span>, <span style="color:#b5cea8">128</span>), nn.ReLU(),
+            nn.Linear(<span style="color:#b5cea8">128</span>, <span style="color:#b5cea8">10</span>))
+    <span style="color:#569cd6">def</span> <span style="color:#dcdcaa">forward</span>(<span style="color:#569cd6">self</span>, x):
+        <span style="color:#569cd6">return</span> <span style="color:#569cd6">self</span>.net(x)
+
+device = <span style="color:#ce9178">"cuda"</span> <span style="color:#569cd6">if</span> torch.cuda.is_available() <span style="color:#569cd6">else</span> <span style="color:#ce9178">"cpu"</span>
+model  = Net().to(device)
+optim_ = optim.Adam(model.parameters(), lr=<span style="color:#b5cea8">0.001</span>)
+loss_fn= nn.CrossEntropyLoss()
+
+<span style="color:#6a9955"># 2. Training Loop</span>
+model.train()
+<span style="color:#569cd6">for</span> X_batch, y_batch <span style="color:#569cd6">in</span> train_loader:
+    X_batch, y_batch = X_batch.to(device), y_batch.to(device)
+    optim_.zero_grad()          <span style="color:#6a9955"># Reset gradients</span>
+    out  = model(X_batch)       <span style="color:#6a9955"># Forward pass</span>
+    loss = loss_fn(out, y_batch)<span style="color:#6a9955"># Compute loss</span>
+    loss.backward()             <span style="color:#6a9955"># Backprop</span>
+    optim_.step()               <span style="color:#6a9955"># Update weights</span>
+
+<span style="color:#6a9955"># 3. Evaluation</span>
+model.eval()
+<span style="color:#569cd6">with</span> torch.no_grad():          <span style="color:#6a9955"># No gradient needed!</span>
+    preds = model(X_test).argmax(<span style="color:#b5cea8">1</span>)</pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--dl)">🖼️ CNN Architecture — Images ke liye</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#569cd6">class</span> <span style="color:#4ec9b0">CNN</span>(nn.Module):
+    <span style="color:#569cd6">def</span> <span style="color:#dcdcaa">__init__</span>(<span style="color:#569cd6">self</span>, num_classes=<span style="color:#b5cea8">10</span>):
+        <span style="color:#4ec9b0">super</span>().__init__()
+        <span style="color:#6a9955"># Feature Extractor</span>
+        <span style="color:#569cd6">self</span>.features = nn.Sequential(
+            nn.Conv2d(<span style="color:#b5cea8">3</span>,<span style="color:#b5cea8">32</span>,<span style="color:#b5cea8">3</span>,padding=<span style="color:#b5cea8">1</span>), nn.BatchNorm2d(<span style="color:#b5cea8">32</span>), nn.ReLU(),
+            nn.MaxPool2d(<span style="color:#b5cea8">2</span>),   <span style="color:#6a9955"># 224→112</span>
+            nn.Conv2d(<span style="color:#b5cea8">32</span>,<span style="color:#b5cea8">64</span>,<span style="color:#b5cea8">3</span>,padding=<span style="color:#b5cea8">1</span>), nn.BatchNorm2d(<span style="color:#b5cea8">64</span>), nn.ReLU(),
+            nn.MaxPool2d(<span style="color:#b5cea8">2</span>),   <span style="color:#6a9955"># 112→56</span>
+        )
+        <span style="color:#6a9955"># Classifier</span>
+        <span style="color:#569cd6">self</span>.classifier = nn.Sequential(
+            nn.AdaptiveAvgPool2d(<span style="color:#b5cea8">4</span>), nn.Flatten(),
+            nn.Linear(<span style="color:#b5cea8">64</span>*<span style="color:#b5cea8">4</span>*<span style="color:#b5cea8">4</span>, <span style="color:#b5cea8">256</span>), nn.ReLU(), nn.Dropout(<span style="color:#b5cea8">0.4</span>),
+            nn.Linear(<span style="color:#b5cea8">256</span>, num_classes))
+    <span style="color:#569cd6">def</span> <span style="color:#dcdcaa">forward</span>(<span style="color:#569cd6">self</span>, x):
+        <span style="color:#569cd6">return</span> <span style="color:#569cd6">self</span>.classifier(<span style="color:#569cd6">self</span>.features(x))</pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--dl)">⚡ Transfer Learning — Pre-trained Models</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#569cd6">import</span> torchvision.models <span style="color:#569cd6">as</span> models
+
+<span style="color:#6a9955"># Load pretrained ResNet50</span>
+model = models.resnet50(pretrained=<span style="color:#569cd6">True</span>)
+
+<span style="color:#6a9955"># Freeze all layers (keep pretrained weights)</span>
+<span style="color:#569cd6">for</span> param <span style="color:#569cd6">in</span> model.parameters():
+    param.requires_grad = <span style="color:#569cd6">False</span>
+
+<span style="color:#6a9955"># Replace last layer for our task</span>
+num_features = model.fc.in_features
+model.fc = nn.Linear(num_features, <span style="color:#b5cea8">5</span>)  <span style="color:#6a9955"># 5 classes</span>
+
+<span style="color:#6a9955"># Only train the new layer!</span>
+optimizer = optim.Adam(model.fc.parameters(), lr=<span style="color:#b5cea8">0.001</span>)
+<span style="color:#6a9955"># → 10x faster, 100x less data needed</span></pre></div>
+    </div>
+  </div>
+</div>
+<div class="card" style="border-color:var(--pu)44">
+  <div class="card-title" style="color:var(--pu)">🎬 Hindi Videos — Deep Learning</div>
+  <div class="video-grid">
+    <a class="vcard" href="https://www.youtube.com/results?search_query=100+days+deep+learning+hindi+campus+x+nitish" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(124,58,237,.15)">🏆</div>
+      <div class="vcard-info"><div class="vcard-title">100 Days of Deep Learning Hindi — Campus X ⭐ BEST</div><div class="vcard-ch">📺 Campus X (Nitish Singh)</div><div class="vcard-meta"><span class="vtag">Full Course</span><span class="vtag">100+ Hours</span><span class="vtag">⭐ Best DL Hindi</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=deep+learning+hindi+krish+naik+full+course" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(124,58,237,.15)">🎓</div>
+      <div class="vcard-info"><div class="vcard-title">Deep Learning Full Course Hindi — Krish Naik</div><div class="vcard-ch">📺 Krish Naik</div><div class="vcard-meta"><span class="vtag">Full Course</span><span class="vtag">TF + PyTorch</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=pytorch+hindi+tutorial+deep+learning+campus+x" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(124,58,237,.15)">⚡</div>
+      <div class="vcard-info"><div class="vcard-title">PyTorch Hindi Tutorial — Deep Learning Framework</div><div class="vcard-ch">📺 Campus X</div><div class="vcard-meta"><span class="vtag">PyTorch</span><span class="vtag">Hands-on</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=cnn+image+classification+hindi+tutorial" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(124,58,237,.15)">🖼️</div>
+      <div class="vcard-info"><div class="vcard-title">CNN aur Image Classification Hindi Tutorial</div><div class="vcard-ch">📺 Campus X / Krish Naik</div><div class="vcard-meta"><span class="vtag">CNN</span><span class="vtag">Computer Vision</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=transfer+learning+hindi+resnet+efficientnet" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(124,58,237,.15)">🚀</div>
+      <div class="vcard-info"><div class="vcard-title">Transfer Learning Hindi — ResNet aur EfficientNet</div><div class="vcard-ch">📺 Krish Naik / Campus X</div><div class="vcard-meta"><span class="vtag">Transfer Learning</span><span class="vtag">Practical</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=tensorflow+keras+hindi+tutorial+deep+learning" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(124,58,237,.15)">🧠</div>
+      <div class="vcard-info"><div class="vcard-title">TensorFlow & Keras Hindi — Neural Network Build Karo</div><div class="vcard-ch">📺 Krish Naik</div><div class="vcard-meta"><span class="vtag">Keras</span><span class="vtag">TensorFlow</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=model+deployment+gradio+huggingface+hindi" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(124,58,237,.15)">🚀</div>
+      <div class="vcard-info"><div class="vcard-title">Model Deploy Karo — Gradio aur HuggingFace Spaces Hindi</div><div class="vcard-ch">📺 Krish Naik / Campus X</div><div class="vcard-meta"><span class="vtag">Deployment</span><span class="vtag">Free Hosting</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 4: NEURAL NETWORKS                 -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="section-nn" class="section">
+<div class="sec-hero" style="background:linear-gradient(135deg,#1a0a00,#071428)">
+  <span class="sec-hero-emoji">🧠</span>
+  <h2 style="color:var(--nn)">Neural Networks</h2>
+  <div class="hindi" style="color:rgba(249,115,22,.8)">Neural Networks — Dimag ki tarah kaam karta hai AI</div>
+  <p>Neural Networks are the building blocks of all Deep Learning and AI. Understanding them from scratch gives you the power to build, debug, and innovate any AI system.</p>
+</div>
+<div class="card" style="border-color:var(--nn)33">
+  <div class="card-title" style="color:var(--nn)">📋 Neural Networks Syllabus</div>
+  <div class="topic-grid">
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Biological vs Artificial</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Perceptron</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Multi-Layer Perceptron</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Forward Propagation</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Backpropagation</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Gradient Descent</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Activation Functions</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Loss Functions</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Weight Initialization</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Vanishing Gradient</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">CNN Architecture</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">RNN / LSTM / GRU</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Attention Mechanism</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--nn)44"><div class="topic-check">✓</div><div class="topic-name">Transformer Architecture</div></div>
+  </div>
+</div>
+<div class="card" style="border-color:var(--nn)33">
+  <div class="card-title" style="color:var(--nn)">⚡ NN from Scratch — Pure NumPy</div>
+  <div class="concept open">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--nn)">🧮 Neural Network — NumPy se banao</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#569cd6">import</span> numpy <span style="color:#569cd6">as</span> np
+
+<span style="color:#569cd6">class</span> <span style="color:#4ec9b0">NeuralNetwork</span>:
+    <span style="color:#569cd6">def</span> <span style="color:#dcdcaa">__init__</span>(<span style="color:#569cd6">self</span>, layers):  <span style="color:#6a9955"># e.g. [2, 4, 1]</span>
+        <span style="color:#569cd6">self</span>.W = [np.random.randn(layers[i], layers[i+<span style="color:#b5cea8">1</span>]) * <span style="color:#b5cea8">0.01</span>
+                  <span style="color:#569cd6">for</span> i <span style="color:#569cd6">in</span> <span style="color:#4ec9b0">range</span>(<span style="color:#4ec9b0">len</span>(layers)-<span style="color:#b5cea8">1</span>)]
+        <span style="color:#569cd6">self</span>.b = [np.zeros((<span style="color:#b5cea8">1</span>, n)) <span style="color:#569cd6">for</span> n <span style="color:#569cd6">in</span> layers[<span style="color:#b5cea8">1</span>:]]
+
+    <span style="color:#569cd6">def</span> <span style="color:#dcdcaa">sigmoid</span>(<span style="color:#569cd6">self</span>, z):
+        <span style="color:#569cd6">return</span> <span style="color:#b5cea8">1</span> / (<span style="color:#b5cea8">1</span> + np.exp(-z))
+
+    <span style="color:#569cd6">def</span> <span style="color:#dcdcaa">forward</span>(<span style="color:#569cd6">self</span>, X):
+        a = X
+        <span style="color:#569cd6">for</span> W, b <span style="color:#569cd6">in</span> <span style="color:#4ec9b0">zip</span>(<span style="color:#569cd6">self</span>.W, <span style="color:#569cd6">self</span>.b):
+            z = a @ W + b   <span style="color:#6a9955"># Linear: z = Wx + b</span>
+            a = <span style="color:#569cd6">self</span>.sigmoid(z)  <span style="color:#6a9955"># Activation</span>
+        <span style="color:#569cd6">return</span> a  <span style="color:#6a9955"># Final output</span>
+
+nn = NeuralNetwork([<span style="color:#b5cea8">2</span>, <span style="color:#b5cea8">4</span>, <span style="color:#b5cea8">4</span>, <span style="color:#b5cea8">1</span>])
+X = np.array([[<span style="color:#b5cea8">0</span>,<span style="color:#b5cea8">0</span>],[<span style="color:#b5cea8">0</span>,<span style="color:#b5cea8">1</span>],[<span style="color:#b5cea8">1</span>,<span style="color:#b5cea8">0</span>],[<span style="color:#b5cea8">1</span>,<span style="color:#b5cea8">1</span>]])  <span style="color:#6a9955"># XOR input</span>
+<span style="color:#4ec9b0">print</span>(nn.forward(X))  <span style="color:#6a9955"># Predictions before training</span></pre></div>
+    </div>
+  </div>
+</div>
+<div class="card" style="border-color:var(--pu)44">
+  <div class="card-title" style="color:var(--pu)">🎬 Hindi Videos — Neural Networks</div>
+  <div class="video-grid">
+    <a class="vcard" href="https://www.youtube.com/results?search_query=neural+network+from+scratch+hindi+campus+x" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(249,115,22,.15)">🧠</div>
+      <div class="vcard-info"><div class="vcard-title">Neural Network From Scratch Hindi — NumPy se banao</div><div class="vcard-ch">📺 Campus X ⭐</div><div class="vcard-meta"><span class="vtag">From Scratch</span><span class="vtag">Deep Dive</span><span class="vtag">Must Watch</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=backpropagation+hindi+explanation+simple" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(249,115,22,.15)">↩️</div>
+      <div class="vcard-info"><div class="vcard-title">Backpropagation Hindi — Simple Explanation</div><div class="vcard-ch">📺 Campus X / Krish Naik</div><div class="vcard-meta"><span class="vtag">Concept</span><span class="vtag">Math</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=gradient+descent+hindi+tutorial+visual" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(249,115,22,.15)">📉</div>
+      <div class="vcard-info"><div class="vcard-title">Gradient Descent Hindi — Visual Explanation</div><div class="vcard-ch">📺 Campus X</div><div class="vcard-meta"><span class="vtag">Optimization</span><span class="vtag">Visual</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=activation+functions+hindi+relu+sigmoid+softmax" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(249,115,22,.15)">⚡</div>
+      <div class="vcard-info"><div class="vcard-title">Activation Functions Hindi — ReLU, Sigmoid, Softmax</div><div class="vcard-ch">📺 Campus X / Krish Naik</div><div class="vcard-meta"><span class="vtag">ReLU</span><span class="vtag">Sigmoid</span><span class="vtag">Softmax</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=rnn+lstm+hindi+recurrent+neural+network" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(249,115,22,.15)">🔄</div>
+      <div class="vcard-info"><div class="vcard-title">RNN aur LSTM Hindi — Sequential Data ke liye</div><div class="vcard-ch">📺 Campus X / Krish Naik</div><div class="vcard-meta"><span class="vtag">RNN</span><span class="vtag">LSTM</span><span class="vtag">Time Series</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=attention+mechanism+transformer+hindi+explanation" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(249,115,22,.15)">🎯</div>
+      <div class="vcard-info"><div class="vcard-title">Attention Mechanism Hindi — Transformer ka Dil</div><div class="vcard-ch">📺 Campus X</div><div class="vcard-meta"><span class="vtag">Attention</span><span class="vtag">Transformers</span><span class="vtag">Key Concept</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 5: GENERATIVE AI                  -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="section-genai" class="section">
+<div class="sec-hero" style="background:linear-gradient(135deg,#1a0020,#071428)">
+  <span class="sec-hero-emoji">✨</span>
+  <h2 style="color:var(--ga)">Generative AI</h2>
+  <div class="hindi" style="color:rgba(236,72,153,.8)">Generative AI — Nayi cheezein banana AI se</div>
+  <p>Generative AI creates new content — text, images, audio, video, code. It's the fastest growing field in tech powering ChatGPT, Midjourney, Sora, and GitHub Copilot.</p>
+</div>
+<div class="card" style="border-color:var(--ga)33">
+  <div class="card-title" style="color:var(--ga)">📋 Generative AI Syllabus</div>
+  <div class="topic-grid">
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">What is Generative AI?</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">GANs (Image Generation)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">VAEs (Autoencoders)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">Diffusion Models</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">Stable Diffusion</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">Text-to-Image</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">Prompt Engineering</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">HuggingFace Pipelines</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">Text Generation</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">GPT API Integration</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">Claude API (Anthropic)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">Structured Output</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">AI Image Tools</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ga)44"><div class="topic-check">✓</div><div class="topic-name">AI Video Generation</div></div>
+  </div>
+</div>
+<div class="card" style="border-color:var(--ga)33">
+  <div class="card-title" style="color:var(--ga)">⚡ Generative AI Code Examples</div>
+  <div class="concept open">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--ga)">🤗 HuggingFace Pipelines — 3 Lines of Code</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#569cd6">from</span> transformers <span style="color:#569cd6">import</span> pipeline
+
+<span style="color:#6a9955"># Sentiment Analysis</span>
+clf = pipeline(<span style="color:#ce9178">"sentiment-analysis"</span>)
+<span style="color:#4ec9b0">print</span>(clf(<span style="color:#ce9178">"I love building AI!"</span>))
+<span style="color:#6a9955"># [{'label': 'POSITIVE', 'score': 0.9998}]</span>
+
+<span style="color:#6a9955"># Text Generation</span>
+gen = pipeline(<span style="color:#ce9178">"text-generation"</span>, model=<span style="color:#ce9178">"gpt2"</span>)
+out = gen(<span style="color:#ce9178">"Python is great for AI because"</span>, max_new_tokens=<span style="color:#b5cea8">50</span>)
+<span style="color:#4ec9b0">print</span>(out[<span style="color:#b5cea8">0</span>][<span style="color:#ce9178">"generated_text"</span>])
+
+<span style="color:#6a9955"># Text Summarization</span>
+summ = pipeline(<span style="color:#ce9178">"summarization"</span>, model=<span style="color:#ce9178">"facebook/bart-large-cnn"</span>)
+text = <span style="color:#ce9178">"Long article text here..."</span>
+result = summ(text, max_length=<span style="color:#b5cea8">100</span>, min_length=<span style="color:#b5cea8">30</span>)
+<span style="color:#4ec9b0">print</span>(result[<span style="color:#b5cea8">0</span>][<span style="color:#ce9178">"summary_text"</span>])
+
+<span style="color:#6a9955"># Zero-Shot Classification (no training!)</span>
+zsc = pipeline(<span style="color:#ce9178">"zero-shot-classification"</span>)
+result = zsc(<span style="color:#ce9178">"I need to learn Python for AI"</span>,
+             candidate_labels=[<span style="color:#ce9178">"education"</span>,<span style="color:#ce9178">"sports"</span>,<span style="color:#ce9178">"tech"</span>])
+<span style="color:#4ec9b0">print</span>(result[<span style="color:#ce9178">"labels"</span>][<span style="color:#b5cea8">0</span>])  <span style="color:#6a9955"># "tech"</span></pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--ga)">💬 Claude API — Build AI Apps</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#569cd6">import</span> anthropic, json
+
+client = anthropic.Anthropic()  <span style="color:#6a9955"># Set ANTHROPIC_API_KEY</span>
+
+<span style="color:#6a9955"># Basic call</span>
+<span style="color:#569cd6">def</span> <span style="color:#dcdcaa">ask_claude</span>(prompt, system=<span style="color:#ce9178">"You are a helpful AI."</span>):
+    msg = client.messages.create(
+        model=<span style="color:#ce9178">"claude-sonnet-4-5"</span>,
+        max_tokens=<span style="color:#b5cea8">1024</span>,
+        system=system,
+        messages=[{<span style="color:#ce9178">"role"</span>:<span style="color:#ce9178">"user"</span>,<span style="color:#ce9178">"content"</span>:prompt}]
+    )
+    <span style="color:#569cd6">return</span> msg.content[<span style="color:#b5cea8">0</span>].text
+
+<span style="color:#6a9955"># Structured JSON output</span>
+<span style="color:#569cd6">def</span> <span style="color:#dcdcaa">extract_info</span>(text):
+    prompt = <span style="color:#ce9178">f"""Extract info from: {text}
+Return ONLY valid JSON:
+{{"name":"","role":"","company":"","skills":[]}}"""</span>
+    <span style="color:#569cd6">return</span> json.loads(ask_claude(prompt))
+
+result = extract_info(<span style="color:#ce9178">"Sam Altman is CEO of OpenAI, expert in AI."</span>)
+<span style="color:#4ec9b0">print</span>(result[<span style="color:#ce9178">"name"</span>])   <span style="color:#6a9955"># Sam Altman</span></pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--ga)">🎨 Prompt Engineering Techniques</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <p><b style="color:var(--ga)">Zero-Shot:</b> Direct task without examples — "Classify: I love this!" <br>
+      <b style="color:var(--ga)">Few-Shot:</b> Give 2–5 examples first — "Happy→Pos, Sad→Neg, Excited→?" <br>
+      <b style="color:var(--ga)">Chain-of-Thought:</b> "Think step by step before answering..." <br>
+      <b style="color:var(--ga)">System Prompt:</b> Set AI persona — "You are an expert ML engineer..." <br>
+      <b style="color:var(--ga)">Structured Output:</b> "Return ONLY valid JSON: {field: value}"</p>
+    </div>
+  </div>
+</div>
+<div class="card" style="border-color:var(--pu)44">
+  <div class="card-title" style="color:var(--pu)">🎬 Hindi Videos — Generative AI</div>
+  <div class="video-grid">
+    <a class="vcard" href="https://www.youtube.com/results?search_query=generative+ai+full+course+hindi+krish+naik+2024" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(236,72,153,.15)">🏆</div>
+      <div class="vcard-info"><div class="vcard-title">Generative AI Full Course Hindi — Krish Naik ⭐</div><div class="vcard-ch">📺 Krish Naik</div><div class="vcard-meta"><span class="vtag">Full Course</span><span class="vtag">2024</span><span class="vtag">⭐ Best GenAI</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=generative+ai+hindi+campus+x+llm" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(236,72,153,.15)">🎓</div>
+      <div class="vcard-info"><div class="vcard-title">GenAI aur LLMs Hindi — Campus X</div><div class="vcard-ch">📺 Campus X (Nitish Singh)</div><div class="vcard-meta"><span class="vtag">GenAI</span><span class="vtag">LLMs</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=prompt+engineering+hindi+tutorial+2024" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(236,72,153,.15)">✍️</div>
+      <div class="vcard-info"><div class="vcard-title">Prompt Engineering Hindi — ChatGPT se Best Results</div><div class="vcard-ch">📺 Krish Naik / Technical Sagar</div><div class="vcard-meta"><span class="vtag">Prompting</span><span class="vtag">Must Learn</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=hugging+face+transformers+hindi+pipeline" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(236,72,153,.15)">🤗</div>
+      <div class="vcard-info"><div class="vcard-title">HuggingFace Transformers Hindi — Pipeline Tutorial</div><div class="vcard-ch">📺 Krish Naik / Campus X</div><div class="vcard-meta"><span class="vtag">HuggingFace</span><span class="vtag">Practical</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=stable+diffusion+hindi+tutorial+image+generation" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(236,72,153,.15)">🎨</div>
+      <div class="vcard-info"><div class="vcard-title">Stable Diffusion Hindi — AI Image Generation Tutorial</div><div class="vcard-ch">📺 Various Hindi Creators</div><div class="vcard-meta"><span class="vtag">Image Gen</span><span class="vtag">Diffusion</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=chatgpt+api+python+hindi+tutorial+openai" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(236,72,153,.15)">🔌</div>
+      <div class="vcard-info"><div class="vcard-title">ChatGPT API Python Hindi — App Banao</div><div class="vcard-ch">📺 Krish Naik</div><div class="vcard-meta"><span class="vtag">API</span><span class="vtag">Python</span><span class="vtag">Hands-on</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=gan+generative+adversarial+network+hindi+tutorial" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(236,72,153,.15)">⚔️</div>
+      <div class="vcard-info"><div class="vcard-title">GAN Hindi — Generator vs Discriminator</div><div class="vcard-ch">📺 Krish Naik / Campus X</div><div class="vcard-meta"><span class="vtag">GANs</span><span class="vtag">Theory+Code</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 6: LLMs                           -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="section-llm" class="section">
+<div class="sec-hero" style="background:linear-gradient(135deg,#1a1000,#071428)">
+  <span class="sec-hero-emoji">💬</span>
+  <h2 style="color:var(--lm)">Large Language Models</h2>
+  <div class="hindi" style="color:rgba(245,158,11,.8)">LLMs — ChatGPT, Claude, Gemini kaise kaam karte hain</div>
+  <p>Large Language Models are the brains behind ChatGPT, Claude, and Gemini. They are trained on billions of text documents and can understand, generate, and reason about language at a superhuman level.</p>
+</div>
+<div class="card" style="border-color:var(--lm)33">
+  <div class="card-title" style="color:var(--lm)">📋 LLM Syllabus — Complete</div>
+  <div class="topic-grid">
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">What are LLMs?</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">Tokenization</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">Embeddings</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">Self-Attention</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">Transformer Architecture</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">Pre-training vs Fine-tuning</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">RLHF</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">GPT vs BERT vs LLaMA</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">Context Window</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">LangChain Basics</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">Vector Databases</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">RAG Systems</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">Fine-tuning (LoRA/QLoRA)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">Local LLMs (Ollama)</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">LLM Evaluation</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--lm)44"><div class="topic-check">✓</div><div class="topic-name">Streaming Responses</div></div>
+  </div>
+</div>
+
+<!-- LLM COMPARISON TABLE -->
+<div class="card" style="border-color:var(--lm)33">
+  <div class="card-title" style="color:var(--lm)">🔍 Top LLMs Comparison — 2025</div>
+  <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--br)">
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead><tr style="background:var(--c2)">
+        <th style="padding:10px;text-align:left;color:var(--dm);font-size:11px;border-bottom:2px solid var(--br)">Model</th>
+        <th style="padding:10px;text-align:left;color:var(--dm);font-size:11px;border-bottom:2px solid var(--br)">By</th>
+        <th style="padding:10px;text-align:left;color:var(--dm);font-size:11px;border-bottom:2px solid var(--br)">Free?</th>
+        <th style="padding:10px;text-align:left;color:var(--dm);font-size:11px;border-bottom:2px solid var(--br)">Best For</th>
+      </tr></thead>
+      <tbody>
+        <tr style="background:var(--c1)"><td style="padding:10px;color:var(--lm);font-weight:700;border-bottom:1px solid var(--br)">Claude Sonnet 4.5</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Anthropic</td><td style="padding:10px;border-bottom:1px solid var(--br)"><span style="color:var(--py)">✅ Free</span></td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">Reasoning, long docs, coding</td></tr>
+        <tr style="background:var(--c2)"><td style="padding:10px;color:var(--lm);font-weight:700;border-bottom:1px solid var(--br)">GPT-4o</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">OpenAI</td><td style="padding:10px;border-bottom:1px solid var(--br)"><span style="color:var(--am)">🟡 Limited</span></td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">General tasks, image+text</td></tr>
+        <tr style="background:var(--c1)"><td style="padding:10px;color:var(--lm);font-weight:700;border-bottom:1px solid var(--br)">Gemini 1.5 Pro</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Google</td><td style="padding:10px;border-bottom:1px solid var(--br)"><span style="color:var(--py)">✅ Free API</span></td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">1M context, multimodal</td></tr>
+        <tr style="background:var(--c2)"><td style="padding:10px;color:var(--lm);font-weight:700;border-bottom:1px solid var(--br)">LLaMA 3.1 70B</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Meta</td><td style="padding:10px;border-bottom:1px solid var(--br)"><span style="color:var(--py)">✅ Open Source</span></td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">Local run, fine-tuning</td></tr>
+        <tr style="background:var(--c1)"><td style="padding:10px;color:var(--lm);font-weight:700;border-bottom:1px solid var(--br)">Mistral Large</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Mistral AI</td><td style="padding:10px;border-bottom:1px solid var(--br)"><span style="color:var(--py)">✅ Free credits</span></td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">Efficient, multilingual</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card" style="border-color:var(--lm)33">
+  <div class="card-title" style="color:var(--lm)">⚡ LLM Code Examples</div>
+  <div class="concept open">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--lm)">🔗 LangChain — LLM Apps Banao</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#6a9955"># pip install langchain langchain-anthropic chromadb</span>
+<span style="color:#569cd6">from</span> langchain_anthropic <span style="color:#569cd6">import</span> ChatAnthropic
+<span style="color:#569cd6">from</span> langchain.prompts <span style="color:#569cd6">import</span> ChatPromptTemplate
+<span style="color:#569cd6">from</span> langchain.schema.output_parser <span style="color:#569cd6">import</span> StrOutputParser
+
+<span style="color:#6a9955"># 1. Create LLM</span>
+llm = ChatAnthropic(model=<span style="color:#ce9178">"claude-sonnet-4-5"</span>)
+
+<span style="color:#6a9955"># 2. Create prompt template</span>
+prompt = ChatPromptTemplate.from_messages([
+    (<span style="color:#ce9178">"system"</span>, <span style="color:#ce9178">"You are an expert {role}."</span>),
+    (<span style="color:#ce9178">"human"</span>, <span style="color:#ce9178">"{question}"</span>)
+])
+
+<span style="color:#6a9955"># 3. Chain: prompt | llm | parser</span>
+chain = prompt | llm | StrOutputParser()
+
+<span style="color:#6a9955"># 4. Invoke</span>
+answer = chain.invoke({
+    <span style="color:#ce9178">"role"</span>: <span style="color:#ce9178">"data scientist"</span>,
+    <span style="color:#ce9178">"question"</span>: <span style="color:#ce9178">"Explain overfitting in 2 sentences."</span>
+})
+<span style="color:#4ec9b0">print</span>(answer)</pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--lm)">📚 RAG System — Documents pe Chat Karo</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#569cd6">from</span> langchain.text_splitter <span style="color:#569cd6">import</span> RecursiveCharacterTextSplitter
+<span style="color:#569cd6">from</span> langchain.vectorstores <span style="color:#569cd6">import</span> Chroma
+<span style="color:#569cd6">from</span> langchain.embeddings <span style="color:#569cd6">import</span> HuggingFaceEmbeddings
+
+<span style="color:#6a9955"># Step 1: Split document into chunks</span>
+splitter = RecursiveCharacterTextSplitter(chunk_size=<span style="color:#b5cea8">500</span>, chunk_overlap=<span style="color:#b5cea8">50</span>)
+chunks = splitter.split_documents(docs)
+
+<span style="color:#6a9955"># Step 2: Create embeddings (free!)</span>
+embeddings = HuggingFaceEmbeddings(
+    model_name=<span style="color:#ce9178">"sentence-transformers/all-MiniLM-L6-v2"</span>)
+
+<span style="color:#6a9955"># Step 3: Store in vector DB</span>
+vectorstore = Chroma.from_documents(chunks, embeddings)
+retriever   = vectorstore.as_retriever(search_kwargs={<span style="color:#ce9178">"k"</span>:<span style="color:#b5cea8">3</span>})
+
+<span style="color:#6a9955"># Step 4: RAG Chain</span>
+<span style="color:#569cd6">def</span> <span style="color:#dcdcaa">rag_answer</span>(question):
+    docs  = retriever.get_relevant_documents(question)
+    ctx   = <span style="color:#ce9178">"
+
+"</span>.join([d.page_content <span style="color:#569cd6">for</span> d <span style="color:#569cd6">in</span> docs])
+    prompt = <span style="color:#ce9178">f"Context:
+{ctx}
+
+Question: {question}
+Answer:"</span>
+    <span style="color:#569cd6">return</span> llm.invoke(prompt).content</pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--lm)">🔧 Fine-tuning with LoRA — Free on Colab</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#6a9955"># pip install transformers peft datasets accelerate bitsandbytes</span>
+<span style="color:#569cd6">from</span> peft <span style="color:#569cd6">import</span> LoraConfig, get_peft_model
+<span style="color:#569cd6">from</span> transformers <span style="color:#569cd6">import</span> AutoModelForCausalLM, AutoTokenizer
+
+<span style="color:#6a9955"># Load base model (4-bit quantized = low memory!)</span>
+model = AutoModelForCausalLM.from_pretrained(
+    <span style="color:#ce9178">"mistralai/Mistral-7B-v0.1"</span>,
+    load_in_4bit=<span style="color:#569cd6">True</span>
+)
+
+<span style="color:#6a9955"># Apply LoRA adapters (train only 1% of params!)</span>
+lora_cfg = LoraConfig(
+    r=<span style="color:#b5cea8">16</span>,             <span style="color:#6a9955"># Rank — lower=faster</span>
+    lora_alpha=<span style="color:#b5cea8">32</span>,
+    target_modules=[<span style="color:#ce9178">"q_proj"</span>, <span style="color:#ce9178">"v_proj"</span>],
+    lora_dropout=<span style="color:#b5cea8">0.05</span>
+)
+model = get_peft_model(model, lora_cfg)
+model.print_trainable_parameters()
+<span style="color:#6a9955"># trainable params: 4,194,304 || all params: 3,752,071,168 (0.11%)</span></pre></div>
+    </div>
+  </div>
+</div>
+<div class="card" style="border-color:var(--pu)44">
+  <div class="card-title" style="color:var(--pu)">🎬 Hindi Videos — Large Language Models</div>
+  <div class="video-grid">
+    <a class="vcard" href="https://www.youtube.com/results?search_query=llm+large+language+model+hindi+explained+2024" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(245,158,11,.15)">🏆</div>
+      <div class="vcard-info"><div class="vcard-title">LLMs Hindi — Large Language Models kaise kaam karte hain</div><div class="vcard-ch">📺 Krish Naik ⭐</div><div class="vcard-meta"><span class="vtag">LLM Basics</span><span class="vtag">Must Watch</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=langchain+hindi+tutorial+llm+application+2024" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(245,158,11,.15)">🔗</div>
+      <div class="vcard-info"><div class="vcard-title">LangChain Hindi Tutorial — LLM Apps Banao</div><div class="vcard-ch">📺 Krish Naik / Campus X</div><div class="vcard-meta"><span class="vtag">LangChain</span><span class="vtag">Hands-on</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=rag+retrieval+augmented+generation+hindi+tutorial" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(245,158,11,.15)">📚</div>
+      <div class="vcard-info"><div class="vcard-title">RAG System Hindi — Document pe Chatbot Banao</div><div class="vcard-ch">📺 Krish Naik</div><div class="vcard-meta"><span class="vtag">RAG</span><span class="vtag">ChromaDB</span><span class="vtag">⭐ Important</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=fine+tuning+llm+lora+hindi+tutorial+mistral+llama" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(245,158,11,.15)">🔧</div>
+      <div class="vcard-info"><div class="vcard-title">LLM Fine-tuning Hindi — LoRA aur QLoRA Tutorial</div><div class="vcard-ch">📺 Krish Naik / Campus X</div><div class="vcard-meta"><span class="vtag">LoRA</span><span class="vtag">Fine-tuning</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=transformer+architecture+hindi+attention+gpt+bert" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(245,158,11,.15)">🏗️</div>
+      <div class="vcard-info"><div class="vcard-title">Transformer Architecture Hindi — GPT & BERT samjho</div><div class="vcard-ch">📺 Campus X</div><div class="vcard-meta"><span class="vtag">Transformer</span><span class="vtag">Architecture</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=ollama+local+llm+hindi+tutorial+run+llama+free" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(245,158,11,.15)">💻</div>
+      <div class="vcard-info"><div class="vcard-title">Ollama Hindi — Local LLM Free Mein Chalao</div><div class="vcard-ch">📺 Hindi Tech Creators</div><div class="vcard-meta"><span class="vtag">Ollama</span><span class="vtag">Local AI</span><span class="vtag">Free</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=vector+database+chromadb+faiss+hindi+tutorial" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(245,158,11,.15)">🗄️</div>
+      <div class="vcard-info"><div class="vcard-title">Vector Database Hindi — ChromaDB aur FAISS Tutorial</div><div class="vcard-ch">📺 Krish Naik</div><div class="vcard-meta"><span class="vtag">ChromaDB</span><span class="vtag">FAISS</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 7: AI AGENTS                      -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="section-agents" class="section">
+<div class="sec-hero" style="background:linear-gradient(135deg,#001a18,#071428)">
+  <span class="sec-hero-emoji">🤖</span>
+  <h2 style="color:var(--ag)">AI Agents</h2>
+  <div class="hindi" style="color:rgba(20,184,166,.8)">AI Agents — Autonomous AI jo khud kaam karta hai</div>
+  <p>AI Agents are LLMs that can take real-world actions: search the web, write and run code, call APIs, manage files — completing complex multi-step tasks autonomously without human help.</p>
+</div>
+<div class="card" style="border-color:var(--ag)33">
+  <div class="card-title" style="color:var(--ag)">📋 AI Agents Syllabus</div>
+  <div class="topic-grid">
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">What is an AI Agent?</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">ReAct Pattern</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">Tool Use & Function Calling</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">Memory Systems</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">Planning & Reasoning</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">LangChain Agents</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">CrewAI Multi-Agent</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">LangGraph</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">AutoGen</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">Web Search Tool</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">Code Execution Tool</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">API Tool Integration</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">Agent Evaluation</div></div>
+    <div class="topic-item" onclick="toggleTopic(this)" style="border-color:var(--ag)44"><div class="topic-check">✓</div><div class="topic-name">Safety & Guardrails</div></div>
+  </div>
+</div>
+<div class="card" style="border-color:var(--ag)33">
+  <div class="card-title" style="color:var(--ag)">⚡ AI Agents Code Examples</div>
+  <div class="concept open">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--ag)">🔧 Tool Use — Claude API</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#569cd6">import</span> anthropic, json
+
+client = anthropic.Anthropic()
+
+<span style="color:#6a9955"># Define tools the agent can use</span>
+tools = [
+    {<span style="color:#ce9178">"name"</span>: <span style="color:#ce9178">"calculator"</span>,
+     <span style="color:#ce9178">"description"</span>: <span style="color:#ce9178">"Evaluate math expressions"</span>,
+     <span style="color:#ce9178">"input_schema"</span>: {
+         <span style="color:#ce9178">"type"</span>: <span style="color:#ce9178">"object"</span>,
+         <span style="color:#ce9178">"properties"</span>: {
+             <span style="color:#ce9178">"expression"</span>: {<span style="color:#ce9178">"type"</span>:<span style="color:#ce9178">"string"</span>,
+                            <span style="color:#ce9178">"description"</span>:<span style="color:#ce9178">"Math expression to evaluate"</span>}},
+         <span style="color:#ce9178">"required"</span>: [<span style="color:#ce9178">"expression"</span>]}},
+    {<span style="color:#ce9178">"name"</span>: <span style="color:#ce9178">"get_weather"</span>,
+     <span style="color:#ce9178">"description"</span>: <span style="color:#ce9178">"Get current weather for a city"</span>,
+     <span style="color:#ce9178">"input_schema"</span>: {
+         <span style="color:#ce9178">"type"</span>: <span style="color:#ce9178">"object"</span>,
+         <span style="color:#ce9178">"properties"</span>: {
+             <span style="color:#ce9178">"city"</span>: {<span style="color:#ce9178">"type"</span>:<span style="color:#ce9178">"string"</span>}},
+         <span style="color:#ce9178">"required"</span>: [<span style="color:#ce9178">"city"</span>]}}
+]
+
+<span style="color:#6a9955"># Tool executor</span>
+<span style="color:#569cd6">def</span> <span style="color:#dcdcaa">execute_tool</span>(name, inputs):
+    <span style="color:#569cd6">if</span> name == <span style="color:#ce9178">"calculator"</span>:
+        <span style="color:#569cd6">return</span> <span style="color:#4ec9b0">str</span>(<span style="color:#569cd6">eval</span>(inputs[<span style="color:#ce9178">"expression"</span>]))
+    <span style="color:#569cd6">elif</span> name == <span style="color:#ce9178">"get_weather"</span>:
+        <span style="color:#569cd6">return</span> <span style="color:#ce9178">f"Weather in {inputs['city']}: 25°C, Sunny"</span>
+
+<span style="color:#6a9955"># Agentic loop</span>
+messages = [{<span style="color:#ce9178">"role"</span>:<span style="color:#ce9178">"user"</span>,
+             <span style="color:#ce9178">"content"</span>:<span style="color:#ce9178">"What is 2^10 and weather in Mumbai?"</span>}]
+
+<span style="color:#569cd6">while</span> <span style="color:#569cd6">True</span>:
+    resp = client.messages.create(
+        model=<span style="color:#ce9178">"claude-sonnet-4-5"</span>, max_tokens=<span style="color:#b5cea8">1024</span>,
+        tools=tools, messages=messages)
+
+    <span style="color:#569cd6">if</span> resp.stop_reason == <span style="color:#ce9178">"end_turn"</span>:
+        <span style="color:#4ec9b0">print</span>(resp.content[<span style="color:#b5cea8">0</span>].text); <span style="color:#569cd6">break</span>
+
+    <span style="color:#6a9955"># Handle tool calls</span>
+    tool_results = []
+    <span style="color:#569cd6">for</span> block <span style="color:#569cd6">in</span> resp.content:
+        <span style="color:#569cd6">if</span> block.type == <span style="color:#ce9178">"tool_use"</span>:
+            result = execute_tool(block.name, block.input)
+            tool_results.append({<span style="color:#ce9178">"type"</span>:<span style="color:#ce9178">"tool_result"</span>,
+                                  <span style="color:#ce9178">"tool_use_id"</span>:block.id,
+                                  <span style="color:#ce9178">"content"</span>:result})
+    messages += [{<span style="color:#ce9178">"role"</span>:<span style="color:#ce9178">"assistant"</span>,<span style="color:#ce9178">"content"</span>:resp.content},
+                 {<span style="color:#ce9178">"role"</span>:<span style="color:#ce9178">"user"</span>,<span style="color:#ce9178">"content"</span>:tool_results}]</pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--ag)">👥 CrewAI — Multi-Agent Teams</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#6a9955"># pip install crewai crewai-tools</span>
+<span style="color:#569cd6">from</span> crewai <span style="color:#569cd6">import</span> Agent, Task, Crew
+<span style="color:#569cd6">from</span> crewai_tools <span style="color:#569cd6">import</span> SerperDevTool
+
+search_tool = SerperDevTool()
+
+<span style="color:#6a9955"># Define specialized agents</span>
+researcher = Agent(
+    role=<span style="color:#ce9178">"Senior Research Analyst"</span>,
+    goal=<span style="color:#ce9178">"Find accurate, up-to-date information"</span>,
+    backstory=<span style="color:#ce9178">"Expert at finding and analyzing information"</span>,
+    tools=[search_tool], verbose=<span style="color:#569cd6">True</span>)
+
+writer = Agent(
+    role=<span style="color:#ce9178">"Content Writer"</span>,
+    goal=<span style="color:#ce9178">"Write clear, engaging content"</span>,
+    backstory=<span style="color:#ce9178">"Expert technical writer with 10 years experience"</span>)
+
+<span style="color:#6a9955"># Define tasks</span>
+research_task = Task(
+    description=<span style="color:#ce9178">"Research latest developments in AI agents"</span>,
+    expected_output=<span style="color:#ce9178">"Bullet points of 5 key findings"</span>,
+    agent=researcher)
+
+write_task = Task(
+    description=<span style="color:#ce9178">"Write a 200-word article based on research"</span>,
+    expected_output=<span style="color:#ce9178">"A polished article"</span>,
+    agent=writer)
+
+<span style="color:#6a9955"># Run the crew</span>
+crew = Crew(agents=[researcher, writer],
+            tasks=[research_task, write_task],
+            verbose=<span style="color:#b5cea8">2</span>)
+result = crew.kickoff()
+<span style="color:#4ec9b0">print</span>(result)</pre></div>
+    </div>
+  </div>
+  <div class="concept">
+    <div class="concept-hdr" onclick="toggleConcept(this)"><span class="concept-name" style="color:var(--ag)">🔄 LangGraph — Stateful Agent Workflows</span><span class="concept-arrow">▼</span></div>
+    <div class="concept-body">
+      <div class="codebox"><div class="code-hdr"><div class="code-dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div></div><span class="code-lang">python</span></div><pre class="code"><span style="color:#569cd6">from</span> langgraph.graph <span style="color:#569cd6">import</span> StateGraph, END
+<span style="color:#569cd6">from</span> typing <span style="color:#569cd6">import</span> TypedDict, List
+
+<span style="color:#6a9955"># Define state</span>
+<span style="color:#569cd6">class</span> <span style="color:#4ec9b0">AgentState</span>(TypedDict):
+    messages: List[<span style="color:#4ec9b0">str</span>]
+    next_step: <span style="color:#4ec9b0">str</span>
+
+<span style="color:#6a9955"># Define nodes</span>
+<span style="color:#569cd6">def</span> <span style="color:#dcdcaa">researcher_node</span>(state):
+    <span style="color:#569cd6">return</span> {<span style="color:#ce9178">"messages"</span>: state[<span style="color:#ce9178">"messages"</span>] + [<span style="color:#ce9178">"Research done"</span>],
+            <span style="color:#ce9178">"next_step"</span>: <span style="color:#ce9178">"writer"</span>}
+
+<span style="color:#569cd6">def</span> <span style="color:#dcdcaa">writer_node</span>(state):
+    <span style="color:#569cd6">return</span> {<span style="color:#ce9178">"messages"</span>: state[<span style="color:#ce9178">"messages"</span>] + [<span style="color:#ce9178">"Article written"</span>],
+            <span style="color:#ce9178">"next_step"</span>: <span style="color:#ce9178">"end"</span>}
+
+<span style="color:#6a9955"># Build graph</span>
+workflow = StateGraph(AgentState)
+workflow.add_node(<span style="color:#ce9178">"researcher"</span>, researcher_node)
+workflow.add_node(<span style="color:#ce9178">"writer"</span>,     writer_node)
+workflow.set_entry_point(<span style="color:#ce9178">"researcher"</span>)
+workflow.add_edge(<span style="color:#ce9178">"researcher"</span>, <span style="color:#ce9178">"writer"</span>)
+workflow.add_edge(<span style="color:#ce9178">"writer"</span>, END)
+
+app = workflow.compile()
+result = app.invoke({<span style="color:#ce9178">"messages"</span>:[<span style="color:#ce9178">"Start task"</span>],<span style="color:#ce9178">"next_step"</span>:<span style="color:#ce9178">"researcher"</span>})
+<span style="color:#4ec9b0">print</span>(result[<span style="color:#ce9178">"messages"</span>])</pre></div>
+    </div>
+  </div>
+</div>
+<div class="card" style="border-color:var(--pu)44">
+  <div class="card-title" style="color:var(--pu)">🎬 Hindi Videos — AI Agents</div>
+  <div class="video-grid">
+    <a class="vcard" href="https://www.youtube.com/results?search_query=ai+agents+hindi+tutorial+langchain+2024" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(20,184,166,.15)">🏆</div>
+      <div class="vcard-info"><div class="vcard-title">AI Agents Hindi — LangChain se Autonomous AI Banao ⭐</div><div class="vcard-ch">📺 Krish Naik / Campus X</div><div class="vcard-meta"><span class="vtag">Agents</span><span class="vtag">LangChain</span><span class="vtag">Must Watch</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=crewai+hindi+multi+agent+tutorial" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(20,184,166,.15)">👥</div>
+      <div class="vcard-info"><div class="vcard-title">CrewAI Hindi — Multi-Agent Systems Tutorial</div><div class="vcard-ch">📺 Krish Naik</div><div class="vcard-meta"><span class="vtag">CrewAI</span><span class="vtag">Multi-Agent</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=function+calling+tool+use+claude+openai+hindi" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(20,184,166,.15)">🔧</div>
+      <div class="vcard-info"><div class="vcard-title">Function Calling / Tool Use Hindi — Claude aur OpenAI</div><div class="vcard-ch">📺 Krish Naik</div><div class="vcard-meta"><span class="vtag">Tool Use</span><span class="vtag">APIs</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=langgraph+hindi+tutorial+stateful+agents" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(20,184,166,.15)">🔄</div>
+      <div class="vcard-info"><div class="vcard-title">LangGraph Hindi — Stateful AI Agent Workflows</div><div class="vcard-ch">📺 Campus X / Krish Naik</div><div class="vcard-meta"><span class="vtag">LangGraph</span><span class="vtag">Advanced</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=ai+automation+n8n+hindi+workflow+2024" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(20,184,166,.15)">⚡</div>
+      <div class="vcard-info"><div class="vcard-title">n8n AI Automation Hindi — No-Code Agent Workflows</div><div class="vcard-ch">📺 Hindi Tech Creators</div><div class="vcard-meta"><span class="vtag">n8n</span><span class="vtag">Automation</span><span class="vtag">No-Code</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=autogen+microsoft+hindi+tutorial+multi+agent" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(20,184,166,.15)">🤖</div>
+      <div class="vcard-info"><div class="vcard-title">AutoGen Hindi — Microsoft ka Multi-Agent Framework</div><div class="vcard-ch">📺 Krish Naik</div><div class="vcard-meta"><span class="vtag">AutoGen</span><span class="vtag">Microsoft</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+    <a class="vcard" href="https://www.youtube.com/results?search_query=research+agent+web+search+python+hindi+build" target="_blank">
+      <div class="vcard-thumb" style="background:rgba(20,184,166,.15)">🔍</div>
+      <div class="vcard-info"><div class="vcard-title">Research Agent Hindi — Web Search + Summarize Project</div><div class="vcard-ch">📺 Krish Naik / Campus X</div><div class="vcard-meta"><span class="vtag">Project</span><span class="vtag">Web Search</span></div></div>
+      <span class="vcard-arrow">→</span>
+    </a>
+  </div>
+</div>
+
+<!-- COMPLETE ROADMAP TABLE -->
+<div class="card" style="border-color:var(--ag)33;margin-top:20px">
+  <div class="card-title" style="color:var(--term)">🗺️ Complete AI Learning Roadmap — Month by Month</div>
+  <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--br)">
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead><tr style="background:var(--c2)">
+        <th style="padding:10px;text-align:left;color:var(--dm);border-bottom:2px solid var(--br);white-space:nowrap">Month</th>
+        <th style="padding:10px;text-align:left;color:var(--dm);border-bottom:2px solid var(--br)">Focus</th>
+        <th style="padding:10px;text-align:left;color:var(--dm);border-bottom:2px solid var(--br)">Projects</th>
+        <th style="padding:10px;text-align:left;color:var(--dm);border-bottom:2px solid var(--br);white-space:nowrap">Hindi Channel</th>
+      </tr></thead>
+      <tbody>
+        <tr style="background:var(--c1)"><td style="padding:10px;color:var(--py);font-weight:700;border-bottom:1px solid var(--br)">Month 1</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Python Basics + NumPy + Pandas</td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">Config Manager, EDA Pipeline</td><td style="padding:10px;color:var(--pu);border-bottom:1px solid var(--br)">CodeWithHarry</td></tr>
+        <tr style="background:var(--c2)"><td style="padding:10px;color:var(--py);font-weight:700;border-bottom:1px solid var(--br)">Month 2</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Python OOP + Visualization + Data Cleaning</td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">Data Pipeline Class</td><td style="padding:10px;color:var(--pu);border-bottom:1px solid var(--br)">Campus X</td></tr>
+        <tr style="background:var(--c1)"><td style="padding:10px;color:var(--ml);font-weight:700;border-bottom:1px solid var(--br)">Month 3</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Machine Learning — sklearn + Algorithms</td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">Titanic + Spam Classifier</td><td style="padding:10px;color:var(--pu);border-bottom:1px solid var(--br)">Campus X</td></tr>
+        <tr style="background:var(--c2)"><td style="padding:10px;color:var(--ml);font-weight:700;border-bottom:1px solid var(--br)">Month 4</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Advanced ML — XGBoost + Kaggle + Tuning</td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">AutoML + Kaggle entry</td><td style="padding:10px;color:var(--pu);border-bottom:1px solid var(--br)">Campus X + Krish Naik</td></tr>
+        <tr style="background:var(--c1)"><td style="padding:10px;color:var(--dl);font-weight:700;border-bottom:1px solid var(--br)">Month 5</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Deep Learning — PyTorch + Neural Networks</td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">MNIST + CNN Classifier</td><td style="padding:10px;color:var(--pu);border-bottom:1px solid var(--br)">Campus X (100 Days DL)</td></tr>
+        <tr style="background:var(--c2)"><td style="padding:10px;color:var(--dl);font-weight:700;border-bottom:1px solid var(--br)">Month 6</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Transfer Learning + Deploy on HuggingFace</td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">Image Classifier App</td><td style="padding:10px;color:var(--pu);border-bottom:1px solid var(--br)">Krish Naik</td></tr>
+        <tr style="background:var(--c1)"><td style="padding:10px;color:var(--ga);font-weight:700;border-bottom:1px solid var(--br)">Month 7</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Generative AI — HuggingFace + APIs</td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">Text Summarizer + Chatbot</td><td style="padding:10px;color:var(--pu);border-bottom:1px solid var(--br)">Krish Naik GenAI</td></tr>
+        <tr style="background:var(--c2)"><td style="padding:10px;color:var(--lm);font-weight:700;border-bottom:1px solid var(--br)">Month 8</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">LLMs — LangChain + RAG + Fine-tuning</td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">PDF Chatbot (RAG)</td><td style="padding:10px;color:var(--pu);border-bottom:1px solid var(--br)">Krish Naik / Campus X</td></tr>
+        <tr style="background:var(--c1)"><td style="padding:10px;color:var(--ag);font-weight:700;border-bottom:1px solid var(--br)">Month 9</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">AI Agents — CrewAI + LangGraph + Tools</td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">Research Agent + Multi-Agent</td><td style="padding:10px;color:var(--pu);border-bottom:1px solid var(--br)">Krish Naik Agents</td></tr>
+        <tr style="background:var(--c2)"><td style="padding:10px;color:var(--term);font-weight:700;border-bottom:1px solid var(--br)">Month 10+</td><td style="padding:10px;color:var(--tx);border-bottom:1px solid var(--br)">Portfolio + Freelancing + Career</td><td style="padding:10px;color:var(--dm);border-bottom:1px solid var(--br)">Full AI SaaS App</td><td style="padding:10px;color:var(--pu);border-bottom:1px solid var(--br)">All Channels</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+// ── Section Navigation ──────────────────────
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  var sec = document.getElementById('section-' + id);
+  if (sec) sec.classList.add('active');
+  if (btn) {
+    btn.classList.add('active');
+    btn.style.background = getComputedStyle(document.documentElement).getPropertyValue('--' + id === 'python' ? 'py' : id) + '22';
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Concept Accordion ────────────────────────
+function toggleConcept(hdr) {
+  hdr.parentElement.classList.toggle('open');
+}
+
+// ── Topic Checklist ──────────────────────────
+function toggleTopic(el) {
+  el.classList.toggle('done');
+  var key = 'ai_topic_' + el.querySelector('.topic-name').textContent.trim();
+  localStorage.setItem(key, el.classList.contains('done') ? '1' : '0');
+}
+
+// ── Restore Saved Progress ───────────────────
+function restoreProgress() {
+  document.querySelectorAll('.topic-item').forEach(function(el) {
+    var key = 'ai_topic_' + el.querySelector('.topic-name').textContent.trim();
+    if (localStorage.getItem(key) === '1') el.classList.add('done');
+  });
+}
+
+// ── Set nav button colors on click ───────────
+var colorMap = {
+  python:'#22c55e', ml:'#3b82f6', dl:'#7c3aed',
+  nn:'#f97316', genai:'#ec4899', llm:'#f59e0b', agents:'#14b8a6'
+};
+document.querySelectorAll('.nav-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.nav-btn').forEach(function(b) {
+      b.classList.remove('active');
+      b.style.background = 'transparent';
+      b.style.boxShadow = 'none';
+    });
+    btn.classList.add('active');
+  });
+});
+
+// ── Init ─────────────────────────────────────
+restoreProgress();
+// Set first nav button active styling
+var firstBtn = document.querySelector('.nav-btn.active');
+if (firstBtn) firstBtn.style.background = '#22c55e22';
+</script>
+</body>
+</html>
